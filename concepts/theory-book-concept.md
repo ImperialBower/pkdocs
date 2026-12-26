@@ -12,6 +12,11 @@ Read from source at: pkkuhn-web `64c4b2d` (0.3.1), pkleduc-web `eea9582`
 (0.3.0), folkengine/.claude `859ddb3`. bower was built and run against a
 test book for EPIC-32 and EPIC-33; everything else is from reading.
 
+**Cited, but not published yet** (checked 26 December 2026):
+`EPIC_Playbook_Page_Stack.md` in folkengine/.claude is an uncommitted draft, and
+bowery's `EPIC-111_Views.md` is not on bowery's `main`. EPIC-31, EPIC-32 and
+EPIC-33 are bower's, in `bower/docs/`.
+
 ---
 
 ## 0. The idea
@@ -51,8 +56,8 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 | Repository | Game | Teaches | State |
 |---|---|---|---|
 | `pktoy-cycle` | The three-card cycle | Regret matching | New. The first to build |
-| `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists as pkkuhn-web; to be renamed. To add: open one information set, current versus average strategy, feel regret yourself (§ 6) |
-| `pktoy-leduc` | Leduc | Scale, solver variants | Exists as pkleduc-web; to be renamed. To add: the algorithm race, exploit the half-trained bot (§ 6) |
+| `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. To add: open one information set, current versus average strategy, feel regret yourself (§ 6) |
+| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. To add: the algorithm race, exploit the half-trained bot (§ 6) |
 | `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
 
 The other games of § 3 get repositories as they are wanted. Three piles is
@@ -65,12 +70,13 @@ it is about poker.
 
 Decided 26 December 2026: rename both now, while little links to them.
 
-**State, 26 December 2026.** Both are renamed on GitHub
-(`ImperialBower/pktoy-kuhn`, `ImperialBower/pktoy-leduc`), still at
-`64c4b2d` and `eea9582`. The old names redirect for git. Both Pages sites
-answer at the new addresses, serving the last deployed build. Nothing
-inside either repository has changed yet; the changes below are prepared
-as patches and not applied.
+**State, 26 December 2026: done.** Both are renamed on GitHub and inside the
+repositories (`pktoy-kuhn` `7393c5c`, `pktoy-leduc` `243eb06`). pkcore
+(`74d04b4`) and bower's Kuhn link (`310ba2f`) follow. Both Pages sites answer
+at the new addresses; the old Kuhn address returns 404. The rest of this
+document uses the old names where it cites the commits it read.
+
+The list below is the plan as it was written, kept as a record.
 What the rename touches, found by searching pkkuhn-web, pkleduc-web,
 pkcore, bower and bowery at the commits above. Other repositories were not
 searched.
@@ -281,7 +287,7 @@ is a stage 2 question.
 
 ### Stage 1 — pages
 
-First, and independent of the rest: **the rename** (§ 0, The rename).
+First, and independent of the rest: **the rename** (§ 0, The rename). Done.
 
 1. **The page stack** in `/dev-playbook`, extracted from the two page
    repos. `EPIC_Playbook_Page_Stack.md`.

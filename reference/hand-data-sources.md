@@ -2,7 +2,7 @@
 
 - **Written:** 19 October 2026
 - **Read against:** Not recorded
-- **State:** Current, except that the `phh` feature it describes (§ 0, § 3) is not on pkcore `main`; checked 26 December 2026 at `74d04b42` (0.26.2)
+- **State:** Current, except that the `phh` feature it describes (§ 0, § 3) is not on pkcore `main`; checked 26 December 2026 at `74d04b42` (0.26.2). The DEFECT_040 ante fix (§ 3.2) is on `main`
 
 **Sources of real and generated poker hands, and what each is good for testing**
 19 October 2026 · ImperialBower

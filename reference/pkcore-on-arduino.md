@@ -2,7 +2,7 @@
 
 - **Written:** 26 September 2026
 - **Read against:** Not recorded
-- **State:** Findings
+- **State:** Findings. The plan that follows from them is pkcore [EPIC-89](https://github.com/ImperialBower/pkcore/blob/main/docs/epics/EPIC-89_Bare_Metal_Kernel.md)
 
 ## Verdict
 pkcore itself: no. ckc-rs (the Cactus Kev evaluator, same lookup tables pkcore vendors in `src/lookups`): yes, on an ARM-based Arduino, after two small fixes.

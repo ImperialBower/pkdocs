@@ -16,6 +16,9 @@ lives here:
 
 A repository's own EPICs, design docs, backlog, changelog, `CLAUDE.md` and
 `.okf/` stay in that repository, and so does anything citing its `path:line`.
+That last rule wins over `specs/`: EPIC-130 to 139 (`pksolver`) and EPIC-50 to
+53 (`pkgate`) plan repositories that do not exist yet, but they are written
+against pkcore's source, so they stay in pkcore until those repositories exist.
 
 ## Adding a document
 
@@ -56,5 +59,6 @@ committed, not after.
 | Document | About | Used by | Written | State | Publish |
 |---|---|---|---|---|---|
 | [`cfr-variants-reference.md`](reference/cfr-variants-reference.md) | CFR, CFR+, Linear CFR and DCFR, with sources | pkcore, pksolver, pktoy-kuhn, pktoy-leduc | 24 Dec 2026 | Current | Yes |
+| [`epic-numbering.md`](reference/epic-numbering.md) | Which repository owns which EPIC numbers, and the next free ones | Every repository with EPICs | 26 Dec 2026 | Current | Yes |
 | [`hand-data-sources.md`](reference/hand-data-sources.md) | Open sources of real and generated hands | pkcore, pkmine | 19 Oct 2026 | Current, except the `phh` feature it describes is not on pkcore `main` | Yes |
 | [`pkcore-on-arduino.md`](reference/pkcore-on-arduino.md) | Spike: pkcore does not fit on an Arduino; ckc-rs does, after three fixes | pkcore, ckc-rs | 26 Sep 2026 | Findings. The spike workspace was not pushed | Yes |
