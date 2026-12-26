@@ -48,4 +48,4 @@ This table is the only place that states a next free number.
 
 ## Why
 
-The split keeps `EPIC-NN` unambiguous in any commit message, branch name, or PR title without requiring repo context. Historical note: `EPIC-25` briefly collided (pkcore = Range Frequencies, pkdealer = Local-LLM Backend); pkdealer's was renumbered to EPIC-40 on 2026-05-25.
+The split keeps `EPIC-NN` unambiguous in any commit message, branch name, or PR title without requiring repo context. Historical note: `EPIC-25` briefly collided (pkcore = Range Frequencies, pkdealer = Local-LLM Backend); pkdealer's was renumbered to EPIC-40 on 2026-05-25. pkdealer then used the number again, for `EPIC-25 Arena Hand Recorder & Session Export`. Most of it has shipped, so both keep the number: say "pkdealer EPIC-25" when the repository is not obvious.
