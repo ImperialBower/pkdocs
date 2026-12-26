@@ -1,0 +1,31 @@
+{
+  "org": "ImperialBower",
+  "repos": [
+    {"name": "pkdocs"},
+    {"name": "pkcore", "epics": "shared"},
+    {"name": "pkdealer", "epics": "shared"},
+    {"name": "pkarena0-web", "epics": "shared"},
+    {"name": "bowery", "epics": "shared"},
+    {"name": "bower", "epics": "own"},
+    {"name": "cardpack.rs", "epics": "own", "pointer": false},
+    {"name": "pkmental", "epics": "shared", "pointer": false},
+    {"name": "pkkuhn-mental", "epics": "shared", "pointer": false},
+    {"name": "pkspectator", "pointer": false},
+    {"name": "pkgto-web", "pointer": false},
+    {"name": "pktoy-kuhn", "pointer": false},
+    {"name": "pktoy-leduc", "pointer": false},
+    {"name": "pktui", "pointer": false},
+    {"name": "pkcore.py", "pointer": false},
+    {"name": "pkcore.js", "pointer": false},
+    {"name": "pknotebook", "pointer": false},
+    {"name": "ckc-rs", "pointer": false}
+  ],
+  "planned": ["pksolver", "pkmine", "pkgate"],
+  "renamed": {"pkkuhn-web": "pktoy-kuhn", "pkleduc-web": "pktoy-leduc"},
+  "known_overlaps": [
+    {"epics": "20-24", "repos": ["pkcore", "pkdealer"], "pointer": true, "why": "pkcore holds a pointer to pkdealer's EPIC"},
+    {"epics": "25", "repos": ["pkcore", "pkdealer"], "why": "both keep the number, see epic-numbering.md"},
+    {"epics": "50-53", "repos": ["pkcore", "pkarena0-web"], "why": "both runs keep their numbers, see epic-numbering.md"},
+    {"epics": "79", "repos": ["pkcore", "pkmental", "pkkuhn-mental"], "why": "one EPIC, worked on in three repositories"}
+  ]
+}
