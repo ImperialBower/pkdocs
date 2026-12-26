@@ -6,7 +6,7 @@
     {"name": "pkdealer", "epics": "shared"},
     {"name": "pkarena0-web", "epics": "shared"},
     {"name": "bowery", "epics": "shared"},
-    {"name": "bower", "epics": "own"},
+    {"name": "bower", "epics": "shared", "own_through": 33},
     {"name": "cardpack.rs", "epics": "own", "pointer": false},
     {"name": "pkmental", "epics": "shared", "pointer": false},
     {"name": "pkkuhn-mental", "epics": "shared", "pointer": false},

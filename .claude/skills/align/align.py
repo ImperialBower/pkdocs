@@ -61,6 +61,7 @@ class Repo:
     def __init__(self, spec, org, temp, worktree):
         self.name = spec["name"]
         self.epics = spec.get("epics")
+        self.own_through = spec.get("own_through", -1)
         self.pointer = spec.get("pointer", self.name != "pkdocs")
         self.error, self.state, self.source, self.shallow = None, "", "", False
         self.paths, self.docs = set(), {}
@@ -120,7 +121,7 @@ class Repo:
         found = defaultdict(list)
         for path in sorted(self.paths):
             match = EPIC_FILE.match(path)
-            if match:
+            if match and int(match.group(1)) > self.own_through:
                 found[int(match.group(1))].append(path)
         return found
 

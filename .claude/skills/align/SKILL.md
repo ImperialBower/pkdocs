@@ -85,7 +85,7 @@ Edit `repos.json` when:
 
 | Change | Edit |
 |---|---|
-| A repository joins the family | Add it to `repos`. `epics` is `shared` if it takes numbers from pkdocs, `own` if it numbers its own run. `"pointer": false` if it need not mention pkdocs |
+| A repository joins the family | Add it to `repos`. `epics` is `shared` if it takes numbers from pkdocs, `own` if it numbers its own run. `own_through: N` if it is `shared` but its EPICs up to N are an older run of its own. `"pointer": false` if it need not mention pkdocs |
 | A repository is planned, then created | Put it in `planned`; the checker reports the day it exists |
 | A repository is renamed | Add old and new to `renamed` |
 | Two repositories must keep one number | Record why in `epic-numbering.md`, then add it to `known_overlaps` |

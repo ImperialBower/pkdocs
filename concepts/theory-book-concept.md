@@ -12,8 +12,9 @@ Read from source at: pkkuhn-web `64c4b2d` (0.3.1), pkleduc-web `eea9582`
 (0.3.0), folkengine/.claude `859ddb3`. bower was built and run against a
 test book for EPIC-32 and EPIC-33; everything else is from reading.
 
-**Cited, but not published yet** (checked 26 December 2026): bowery's
-`EPIC-111_Views.md` is not on bowery's `main`.
+**Cited from other repositories:**
+[`EPIC-111_Views.md`](https://github.com/ImperialBower/bowery/blob/main/docs/EPIC-111_Views.md)
+is in bowery.
 [`EPIC_Playbook_Page_Stack.md`](https://github.com/folkengine/.claude/blob/main/docs/EPIC_Playbook_Page_Stack.md)
 is in folkengine/.claude. EPIC-31, EPIC-32 and
 EPIC-33 are bower's, in `bower/docs/`.
