@@ -44,7 +44,7 @@ committed, not after.
 | Document | About | Spans | Written | State | Publish |
 |---|---|---|---|---|---|
 | [`theory-book-concept.md`](concepts/theory-book-concept.md) | A page per toy game now, one checked book later | pktoy-kuhn, pktoy-leduc, bowery, bower, pkcore, the dev-playbook | 26 Dec 2026 | Current | Yes |
-| [`project-dante.md`](concepts/project-dante.md) | PROJECT DANTE | | | Placeholder | Yes |
+| [`project-dante.md`](concepts/project-dante.md) | A code name; the details are private | None | 26 Dec 2026 | Placeholder | Name only |
 
 ### `specs/`
 
