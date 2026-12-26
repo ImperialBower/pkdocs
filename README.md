@@ -6,8 +6,8 @@ The central registry of documentation for my pk poker explorations.
 
 [`INDEX.md`](INDEX.md) lists every document and says where a document lives. In
 Claude Code, `/align` checks that the documentation of all the repositories
-still agrees, and
-`/mega-backlog` gathers their open work into one list.
+still agrees, `/mega-backlog` gathers their open work into one list, and
+`/sync` pulls every checkout that is on `main` and lists the status of each.
 
 ## License
 
