@@ -96,11 +96,13 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 ### pkcore
 
 [Backlog](https://github.com/ImperialBower/pkcore/blob/main/docs/BACKLOG.md) ·
-[120 open debt items](https://github.com/ImperialBower/pkcore/blob/main/docs/TECHNICAL_DEBT.md) · 98 code markers
+[120 open debt items](https://github.com/ImperialBower/pkcore/blob/main/docs/TECHNICAL_DEBT.md) · 96 code markers
 
 - Known defects: `Seats::reset_state_in_hand` resets all-in seats;
   `examples/preflop.rs` inserts rows twice; hand-history checks do not verify
   Omaha results.
+- 🤖 Two bot bugs found during `0.26.2`: Omaha bots have no correct hand value
+  after the flop, and a dead small blind shifts every position by one.
 - Run a new Aikido pentest of `main` to close DEFECT_051.
 - Planned, nothing blocking:
   [EPIC-120](https://github.com/ImperialBower/pkcore/blob/main/docs/epics/EPIC-120_Suit_Specific_Ranges.md),
@@ -130,7 +132,8 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 
 ### pkarena0-web
 
-[Backlog](https://github.com/ImperialBower/pkarena0-web/blob/main/BACKLOG.md), 44 commits old ·
+[Backlog](https://github.com/ImperialBower/pkarena0-web/blob/main/BACKLOG.md), 44 commits old; the
+adaptive-bots bug it lists is fixed ·
 [EPIC index](https://github.com/ImperialBower/pkarena0-web/blob/main/docs/EPICS.md), current ·
 [7 open debt items](https://github.com/ImperialBower/pkarena0-web/blob/main/docs/TECHNICAL_DEBT.md)
 
@@ -173,7 +176,7 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 ### cardpack.rs
 
 [Backlog](https://github.com/ImperialBower/cardpack.rs/blob/main/BACKLOG.md), August ·
-[12 open debt items](https://github.com/ImperialBower/cardpack.rs/blob/main/docs/TECHNICAL_DEBT.md) · 25 code markers ·
+[12 open debt items](https://github.com/ImperialBower/cardpack.rs/blob/main/docs/TECHNICAL_DEBT.md) · 23 code markers ·
 10 Dependabot pull requests
 
 - [EPIC-02](https://github.com/ImperialBower/cardpack.rs/blob/main/docs/EPIC-02_Ganjifa.md), Ganjifa decks: planned in
@@ -203,7 +206,7 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 
 | Repository | Commit | Own backlog |
 |---|---|---|
-| pkdocs | `6e9c596` | None |
+| pkdocs | `60544b9` | None |
 | pkcore | `3a9f26b6` | [2026-12-26](https://github.com/ImperialBower/pkcore/blob/main/docs/BACKLOG.md) |
 | pkdealer | `f7cad8b` | [2026-12-26](https://github.com/ImperialBower/pkdealer/blob/main/docs/BACKLOG.md) |
 | pkarena0-web | `c112306` | [2026-07-15](https://github.com/ImperialBower/pkarena0-web/blob/main/BACKLOG.md) |
