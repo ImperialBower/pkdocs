@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "kernel-testkit@synced": false,
+    "domain-kernel@synced": false
+  }
+}
