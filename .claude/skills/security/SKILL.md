@@ -10,7 +10,7 @@ allowed-tools: Bash(python3 .claude/skills/security/scan.py*) Read Grep Glob
 
 | Invocation | Does | Writes |
 |---|---|---|
-| `/security` | Every repository in `.claude/skills/align/repos.json` | `SECURITY_REPORT.md` in pkdocs, ignored by git |
+| `/security` | Every repository in `.claude/skills/align/repos.json` | `SECURITY_REPORT_<YYYY-MM-DD>.md` in pkdocs, ignored by git |
 | `/security bowery pkcore` | Those only, in the reply | Nothing |
 
 **The report stays local.** pkdocs is public and the report lists holes that
@@ -97,10 +97,12 @@ any that you cannot tie to a line of the scan or to a file you read. Check a
 GitHub setting's name in the current documentation if you are not sure of it,
 and say so when it needs a paid plan.
 
-## 5. Write `SECURITY_REPORT.md`
+## 5. Write `SECURITY_REPORT_<YYYY-MM-DD>.md`
 
-Only for a full scan. Read the current one first, if there is one, to say what
-changed.
+Only for a full scan. The date is today's, as in `SECURITY_REPORT_2026-12-27.md`.
+First read the newest earlier report, if there is one, to say what changed, and
+name it under "Since the last report". Keep the earlier reports. A second run on
+the same day replaces that day's file; compare with the one it replaces.
 
 ```markdown
 # Security of the ImperialBower repositories
