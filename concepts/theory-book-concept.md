@@ -2,7 +2,7 @@
 
 - **Written:** 26 December 2026 (concept 0.4)
 - **Read against:** pkkuhn-web `64c4b2d`, pkleduc-web `eea9582`, pkcore `3cec841` (0.26.1), bowery `0400b2b`, bower `8c73f57`, folkengine/.claude `859ddb3`
-- **State:** Current
+- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0) and pkcore `7140b631` (0.27.1)
 
 **Game theory for non-mathematicians: a page per toy game now, one checked book later**
 Concept doc 0.4 · 26 December 2026 · ImperialBower
@@ -24,8 +24,9 @@ EPIC-33 are bower's, in `bower/docs/`.
 ## 0. The idea
 
 pkkuhn-web and pkleduc-web teach the game and show the answer: a strategy
-grid, and exploitability falling. The algorithm itself is still a "Train"
-button. A reader never sees a regret.
+grid, and exploitability falling. When this was written the algorithm itself
+was still a "Train" button, and a reader never saw a regret. That still holds
+for Leduc. Kuhn now has a math page (§ 0, The Kuhn math page).
 
 The aim is to take a non-mathematician from "why randomize?" to
 counterfactual regret, in a theoretical way, with every idea backed by a
@@ -58,7 +59,7 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 | Repository | Game | Teaches | State |
 |---|---|---|---|
 | `pktoy-cycle` | The three-card cycle | Regret matching | New. The first to build |
-| `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. To add: open one information set, current versus average strategy, feel regret yourself (§ 6) |
+| `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
 | `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. To add: the algorithm race, exploit the half-trained bot (§ 6) |
 | `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
 
@@ -67,6 +68,20 @@ either `pktoy-piles` or a second mode of `pktoy-cycle`; not decided.
 
 The playbook stack keeps a technical key (`rust-page`), since nothing in
 it is about poker.
+
+### The Kuhn math page
+
+Added 27 December 2026. `pktoy-kuhn` 0.4.0 has a second page,
+[`math.html`](https://imperialbower.github.io/pktoy-kuhn/math.html), with seven
+short lessons. Its plan is
+[`EPIC-WEB-05`](https://github.com/ImperialBower/pktoy-kuhn/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md).
+It covers much of chapters 2 to 8 of the ladder (§ 3), using Kuhn alone: what a
+bluff costs, indifference, the equilibrium family, best response, information
+sets, and CFR one step at a time.
+
+It was built before the page stack and before bowery's views, so it draws its
+own pictures and keeps its prose in the HTML. Habits 2 and 4 of § 2 are still
+owed there. The order of work in § 7 does not change.
 
 ### The rename
 
@@ -218,9 +233,10 @@ was written. No sizes are given because none was computed.
 
 | Piece | Where | State |
 |---|---|---|
-| Generic solver | pkcore `analysis::tabular::Cfr<G: ExtensiveGame>`; `KuhnGame` and `LeducGame` both implement the trait | Landed. pkleduc-web uses it; pkkuhn-web still uses the older `KuhnCfr` |
-| Per-information-set internals | `Cfr::table()` → `InfoNode::regret()`, `strategy_sum()`, `current_strategy()`, `average_strategy()` | Landed; no app shows them |
-| Best response | `BestResponse::value`, `::strategy`, `::nash_gap` | Landed; apps show the gap only |
+| Generic solver | pkcore `analysis::tabular::Cfr<G: ExtensiveGame>`; `KuhnGame` and `LeducGame` both implement the trait | Landed. pktoy-leduc and pktoy-kuhn's math page use it; pktoy-kuhn's trainer still uses the older `KuhnCfr` |
+| Per-information-set internals | `Cfr::table()` → `InfoNode::regret()`, `strategy_sum()`, `current_strategy()`, `average_strategy()` | Landed. pktoy-kuhn's math page shows them (lesson 7); pktoy-leduc does not |
+| Best response | `BestResponse::value`, `::strategy`, `::nash_gap` | Landed. pktoy-kuhn's math page shows the gap and the best reply; pktoy-leduc shows the gap only |
+| Worth of a strategy, and of each action | `ProfileValue::of`, `::actions` | Landed in pkcore 0.27.0. pktoy-kuhn's math page uses it |
 | Other solvers | `FictitiousPlay`, `ExternalSampling`, `Convergence` | Landed; no app uses them |
 | Games beyond Kuhn and Leduc (§ 3) | — | Absent from pkcore. Each needs an `ExtensiveGame` implementation and then gets every solver and the best-response check. A move both players make at once is two turns where the second does not see the first |
 | One game with dials | pkcore EPIC-140, The Solvability Ladder: `LadderGame` (ranks, copies, board card, raise cap, bet sizes) | Planned 24 Dec 2026, nothing built. Its Kuhn and Leduc rungs must match `KuhnGame` and `LeducGame`; a ranks dial is what big Kuhn needs. The two ladders should point at each other |
@@ -300,8 +316,8 @@ First, and independent of the rest: **the rename** (§ 0, The rename). Done.
 4. **`pktoy-cycle`**: a new repo scaffolded from 1, drawing with 2, on the
    three-card cycle. It needs that game as an `ExtensiveGame`.
 5. **`pktoy-leduc`, then `pktoy-kuhn`, brought under the stack** by the
-   update flow, offer by offer. `pktoy-kuhn` also moves to the generic
-   `Cfr<KuhnGame>`.
+   update flow, offer by offer. `pktoy-kuhn`'s trainer also moves to the
+   generic `Cfr<KuhnGame>`; its math page already uses it.
 6. **The next views**: the strategy grid and the convergence chart. Then
    the Kuhn and Leduc pages take § 6's additions and stop drawing their own.
 7. **`pktoy-clairvoyance`**, the why-bluff page.
@@ -349,7 +365,7 @@ check would catch it.
 3. Does the REPL control get a step-free form, or does this book not use it?
 4. Is there a second track that builds a tiny CFR step by step, for
    programmers? That track would want a repo.
-5. Does pkkuhn-web move to the generic `Cfr<KuhnGame>` before or during the
+5. Does pktoy-kuhn's trainer move to the generic `Cfr<KuhnGame>` before or during the
    port?
 6. The book's name. Settled: page repositories are `pktoy-<game>`, and the
    views crate is `bowery-views`.

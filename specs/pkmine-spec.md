@@ -2,7 +2,7 @@
 
 - **Written:** 23 October 2026 (draft 0.1)
 - **Read against:** pkcore `e8fd771` (0.17.3)
-- **State:** Planned
+- **State:** Planned. Corrected 27 December 2026: six citations of `EPIC-89` now name the Sentinel spike or say that no EPIC exists. In the registry, EPIC-89 is pkcore's Bare-Metal Kernel
 
 **A hand-history warehouse on pkcore: a solid database underneath, Spark-shaped mining on top**
 Draft 0.1 · 23 October 2026 · ImperialBower
@@ -81,7 +81,7 @@ Star-shaped: one fact table per grain (hand, seat, seat×street, action, award),
 
 **`seat_street`** (grain: hand × seat × street, only where cards are known) — `hand_rank_value` (u16 CKC, 1 = royal), `hand_rank_name`, `hand_rank_class`, `equity` / `win` / `tie` / `method` / `samples` / `seed` (from `EquityReport` against the other known hands or `Random`), `outs`, `is_nuts`. This is the table that turns the store into something a hand-history log cannot be: "win rate of seats holding two-pair-or-better on the turn by stack depth" is one query.
 
-**`action`** (grain: one action, in replay order) — `hand_id`, `seq`, `street`, `seat`, `kind` (`fold`/`check`/`call`/`bet`/`raise`/`post`/`all_in`/`return`), **replay-derived**: `added`, `street_total`, `pot_before`, `stack_before`, `to_call`, `pot_odds`, `spr_before`, `raise_size_bb`, `raise_frac_pot`, `is_all_in`, `players_remaining`, `is_voluntary`; and the agent fidelity fields when present (`model`, `was_coerced`, `intended_kind`, `intended_amount`, `input_tokens`, `output_tokens`). `decision_ms` is a **reserved nullable column** — EPIC-89 Phase 1 adds it to pkcore's `Action`; the schema is ready the day it lands.
+**`action`** (grain: one action, in replay order) — `hand_id`, `seq`, `street`, `seat`, `kind` (`fold`/`check`/`call`/`bet`/`raise`/`post`/`all_in`/`return`), **replay-derived**: `added`, `street_total`, `pot_before`, `stack_before`, `to_call`, `pot_odds`, `spr_before`, `raise_size_bb`, `raise_frac_pot`, `is_all_in`, `players_remaining`, `is_voluntary`; and the agent fidelity fields when present (`model`, `was_coerced`, `intended_kind`, `intended_amount`, `input_tokens`, `output_tokens`). `decision_ms` is a **reserved nullable column** — pkcore's `Action` has no such field and no EPIC plans one yet; the schema is ready the day it lands.
 
 **`award`** (grain: one `ReplayEvent::Award` or `Return`) — `hand_id`, `seat`, `pot_index`, `kind` (`main`, `side`, `split`, `uncalled_return`), `amount`. This is where the cucumber experiment's two findings become visible instead of hidden: a refund is an `uncalled_return` row, never a win.
 
@@ -93,7 +93,7 @@ Star-shaped: one fact table per grain (hand, seat, seat×street, action, award),
 
 ### 3.4 `deal_hash`: finding mirrored hands
 
-ACPC plays in duplicate (same deck, seats swapped) and the EPIC-89 notes already identify duplicate/mirrored dealing as the highest-leverage variance reduction. `deal_hash` = hash of the multiset of dealt cards (hole cards + board, seat-independent). A self-join on `deal_hash` pairs every mirrored hand, which makes AIVAT-style and duplicate-pair analyses a query rather than a project.
+ACPC plays in duplicate (same deck, seats swapped) and the Sentinel spike notes already identify duplicate/mirrored dealing as the highest-leverage variance reduction. `deal_hash` = hash of the multiset of dealt cards (hole cards + board, seat-independent). A self-join on `deal_hash` pairs every mirrored hand, which makes AIVAT-style and duplicate-pair analyses a query rather than a project.
 
 ### 3.5 `quality`: the record's trustworthiness, not the hand's
 
@@ -124,7 +124,7 @@ Three faces over one database, in order of how much Rust they need:
 - VPIP/PFR/3-bet by position × stake × site, with hand counts (the sample-size question the 6-max σ re-fit needs).
 - **The σ re-fit**: `STDDEV(net_bb)` per hand for 6-max NLHE by stake from HandHQ — a two-line query here.
 - Win rate at showdown by `hand_rank_name` on the river, by effective stack depth band.
-- Seat-pair co-occurrence by bet level — the stratified counts EPIC-89 found necessary to avoid false positives, as a self-join on `seat` grouped by `(player_a, player_b, raise_size_bb band)`.
+- Seat-pair co-occurrence by bet level — the stratified counts the Sentinel spike found necessary to avoid false positives, as a self-join on `seat` grouped by `(player_a, player_b, raise_size_bb band)`.
 - Uncalled-return share of "winnings" per site, which is the reporting quirk the cucumber findings flagged.
 
 **Parquet, for Spark and everyone else.** `pkmine export --parquet dir/` writes each fact partitioned by `dataset/site/stake/year-month`, with Hive-style paths so PySpark in the spark4 image, Polars, pandas and DuckDB itself read it unchanged. This is the Spark story: the warehouse is the foundation; Spark is one reader of its export when a job wants a cluster.
@@ -189,7 +189,7 @@ If arenas ever run many tables on many hosts, add Postgres as the **transactiona
 
 ## 10. Where it serves the ecosystem
 
-- **Cheat detection / Ethical Play Score.** Detectors are pure folds over post-reveal records (EPIC-89's custody rule). The warehouse is the substrate those folds run against at corpus scale, with venue and player as first-class dimensions and `record_hash` as the evidence pointer. The bet-level stratification EPIC-89 found necessary is a `GROUP BY`.
+- **Cheat detection / Ethical Play Score.** Detectors are pure folds over post-reveal records (the custody rule in the Sentinel spike notes). The warehouse is the substrate those folds run against at corpus scale, with venue and player as first-class dimensions and `record_hash` as the evidence pointer. The bet-level stratification that spike found necessary is a `GROUP BY`.
 - **Bower.** A chapter of *Controllability* about observability of a data pipeline has a real pipeline to narrate: ingest-is-replay, quality bits, the ledger. `.feature` files from the cucumber experiment can cite real hands by `record_hash`.
 - **pkcore itself.** Every ingest run is a conformance pass over tens of thousands of real hands; DEFECT_040 is the proof. `pkmine verify` is a nightly job pkcore gets for free.
 
@@ -209,7 +209,7 @@ If arenas ever run many tables on many hosts, add Postgres as the **transactiona
 
 **Phase 5 — corpus.** Land the PHH importer on `main`; ingest HandHQ in full; file every replay refusal and inconsistency as pkcore findings; run the σ re-fit.
 
-**Phase 6 — live and detectors.** pkdealer inbox, `decision_ms` once EPIC-89 Phase 1 ships, `board_class` once EPIC-90 ships, seat-pair stratified tables as the first detector feature set.
+**Phase 6 — live and detectors.** pkdealer inbox, `decision_ms` once pkcore has the field (no EPIC yet), `board_class` once EPIC-90 ships, seat-pair stratified tables as the first detector feature set.
 
 ---
 
@@ -222,7 +222,7 @@ If arenas ever run many tables on many hosts, add Postgres as the **transactiona
 5. **Ledger in the file or beside it?** Blobs in a `record` table keep the database self-contained (recommended); files beside it keep the DuckDB file small and git-friendly. Possibly both, with the blob table optional.
 6. **Rake and side pots in `HandHistory`.** The record cannot carry what the engine knows. Should `FORMAT_VERSION 2` add `rake` and an explicit `pots` list so the ledger stops depending on replay to recover them? That is a pkcore EPIC (for its number, see [`epic-numbering.md`](../reference/epic-numbering.md)).
 7. **Licensing of the corpus.** HandHQ via the PHH repo is MIT on GitHub; the Zenodo release's own terms govern redistribution. The warehouse file is derived data — confirm before any export leaves the machine.
-8. **`decision_ms`.** The column is reserved; the field is EPIC-89 Phase 1. Sequence that before live ingest so arena hands carry timing from day one.
+8. **`decision_ms`.** The column is reserved; the field needs a pkcore EPIC, which nobody has claimed (see [`epic-numbering.md`](../reference/epic-numbering.md)). Sequence that before live ingest so arena hands carry timing from day one.
 
 ---
 

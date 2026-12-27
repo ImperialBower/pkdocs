@@ -57,7 +57,8 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 | Any time | pkdealer, pktui, pkarena0-web | `0.25.1` | |
 | Any time | pkkuhn-mental | `0.23` | Dependabot's [PR #3](https://github.com/ImperialBower/pkkuhn-mental/pull/3) goes only to `0.25.1` |
 | Any time | pkgto-web, pkcore.js | `0.11.0` | Furthest behind, so expect code changes. pkcore.js uses `store`, which changed in `0.23` and `0.24` |
-| None | pktoy-kuhn, pktoy-leduc | `0.26.0` | `cargo update` takes `0.26.2` |
+| None | pktoy-leduc | `0.26.0` | `cargo update` takes `0.26.2` |
+| None | pktoy-kuhn | `0.27.0` | |
 | None | pkmental | path | Follows the source |
 
 ### Shared work
@@ -195,8 +196,10 @@ adaptive-bots bug it lists is fixed ·
 - **pkmental** — after the engine glue: a Bayer–Groth shuffle, and one test
   harness over both backends. 1 Dependabot pull request.
 - **pktui** — the move to pkcore `0.25.1` is on `main`, still under Unreleased.
-- **pktoy-kuhn** — 🤖 [EPIC-WEB-01](https://github.com/ImperialBower/pktoy-kuhn/blob/main/docs/EPIC-WEB-01_Wire_KuhnStrategy.md)
-  says Open, but the code already uses `KuhnStrategy`. Check it, then close it.
+- **pktoy-kuhn** — one check left on
+  [EPIC-WEB-05](https://github.com/ImperialBower/pktoy-kuhn/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md),
+  the math page: ask someone who knows only the rules to read lessons 1 to 4 and
+  say why a Jack bluffs 1/3.
 - **pkgto-web** — becomes the pksolver app (EPIC-137).
 - **ckc-rs** — [issue #14](https://github.com/ImperialBower/ckc-rs/issues/14)
   SIMD, and [PR #15](https://github.com/ImperialBower/ckc-rs/pull/15) "Align".
@@ -216,7 +219,7 @@ adaptive-bots bug it lists is fixed ·
 | pkmental | `763b069` | None |
 | pkkuhn-mental | `114faa2` | [2026-12-13](https://github.com/ImperialBower/pkkuhn-mental/blob/main/BACKLOG.md) |
 | pkgto-web | `064015e` | None |
-| pktoy-kuhn | `7393c5c` | None |
+| pktoy-kuhn | `dc91d17` | None |
 | pktoy-leduc | `243eb06` | None |
 | pktui | `44731df` | None |
 | pkcore.py | `dad6de4` | None |
