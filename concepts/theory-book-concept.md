@@ -2,7 +2,7 @@
 
 - **Written:** 26 December 2026 (concept 0.4)
 - **Read against:** pkkuhn-web `64c4b2d`, pkleduc-web `eea9582`, pkcore `3cec841` (0.26.1), bowery `0400b2b`, bower `8c73f57`, folkengine/.claude `859ddb3`
-- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0)
+- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0). § 0 noted 28 December 2026: the pages move into one repository, see `pktoy-one-repo-concept.md`
 
 **Game theory for non-mathematicians: a page per toy game now, one checked book later**
 Concept doc 0.4 · 26 December 2026 · ImperialBower
@@ -34,6 +34,11 @@ graphic the reader can move.
 
 It happens in two stages. This was decided on 25 December 2026, after the
 book-first plan below had been drawn up.
+
+> **Changed 28 December 2026.** The pages move into one repository, `pktoy`,
+> with one site: [`pktoy-one-repo-concept.md`](pktoy-one-repo-concept.md).
+> Its § 8 says what changes in § 7 here. "Each in its own repository" below
+> is the plan as it was. Nothing is moved yet.
 
 **Stage 1, now: a page per toy game, each in its own repository, named
 `pktoy-<game>`.** "Toy game" is the literature's term for a game small
