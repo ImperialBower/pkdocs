@@ -58,7 +58,7 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 
 | Repository | Game | Teaches | State |
 |---|---|---|---|
-| `pktoy-cycle` | The three-card cycle | Regret matching | Live since 27 December 2026, with five lessons. Left: a reader who knows no maths, then links from the Kuhn and Leduc pages. EPIC-160, in its own `docs/` |
+| `pktoy-cycle` | The three-card cycle | Regret matching | Live since 27 December 2026: a game against three opponents, and five lessons. Left: a reader who knows no maths, then links from the Kuhn and Leduc pages. EPIC-160, in its own `docs/` |
 | `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
 | `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6) |
 | `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
