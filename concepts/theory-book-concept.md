@@ -60,7 +60,7 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 |---|---|---|---|
 | `pktoy-cycle` | The three-card cycle | Regret matching | Live since 27 December 2026: a game against three opponents, and five lessons. Left: a reader who knows no maths, then links from the Kuhn and Leduc pages. EPIC-160, in its own `docs/` |
 | `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
-| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6) |
+| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6). Planned 28 December 2026: EPIC-170, a third page on what each sampling method plays in one walk, with the race; it waits for pkcore EPIC-141 |
 | `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
 
 The other games of § 3 get repositories as they are wanted. Three piles is
@@ -271,7 +271,7 @@ was written. No sizes are given because none was computed.
 | Worth of a strategy, and of each action | `ProfileValue::of`, `::actions` | Landed in pkcore 0.27.0. Both math pages use it |
 | Other solvers | `FictitiousPlay`, `ExternalSampling`, `Convergence` | Landed; no app uses them |
 | Games beyond Kuhn and Leduc (§ 3) | — | Absent from pkcore. Each needs an `ExtensiveGame` implementation and then gets every solver and the best-response check. A move both players make at once is two turns where the second does not see the first |
-| One game with dials | pkcore EPIC-140, The Solvability Ladder: `LadderGame` (ranks, copies, board card, raise cap, bet sizes) | Planned 24 Dec 2026, nothing built. Its Kuhn and Leduc rungs must match `KuhnGame` and `LeducGame`; a ranks dial is what big Kuhn needs. The two ladders should point at each other |
+| One game with dials | pkcore EPIC-140, The Solvability Ladder: `LadderGame` (ranks, copies, board card, raise cap, bet sizes) | Planned 24 Dec 2026, nothing built. Its Kuhn and Leduc rungs must match `KuhnGame` and `LeducGame`; a ranks dial is what big Kuhn needs. The two ladders should point at each other. Measured 28 Dec 2026 in a throwaway crate: on Leduc with 13 ranks, external, chance and outcome sampling all pass vanilla CFR at 10⁹ states, and with 3 ranks vanilla leads from 10⁷ states on, so a ranks dial from the Leduc rung is also what the algorithm race of § 6 needs ([`cfr-sampling-reference.md`](../reference/cfr-sampling-reference.md) § 3.7) |
 | Checked live block | bower EPIC-21, the `bowery` block | Shipped 25 Oct 2026. The kernel never sees the block |
 | Math in three targets | bower `DESIGN_Math.md`: `mdbook-katex`, `$…$` | Applied to `rust4failures`. Nothing fails the build on bad math |
 | Reader input | bower EPIC-25, the REPL control | Shipped; binds its transcript to a step |
