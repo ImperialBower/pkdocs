@@ -20,7 +20,8 @@ the same change.
 | bowery | `EPIC-112` |
 | bower | `EPIC-150` |
 | `pksolver` | None. Block full |
-| A new block | `EPIC-160` through `EPIC-169` |
+| `pktoy-cycle` | `EPIC-161` |
+| A new block | `EPIC-170` through `EPIC-179` |
 
 This table is the only place that states a next free number.
 
@@ -38,7 +39,8 @@ This table is the only place that states a next free number.
 - **EPIC-130 through EPIC-139** — `pksolver` (a downstream heads-up postflop solver: `pksolver-core`, `pksolver-testkit`, `pksolver-wasm`) and the `pkgto-web` app that consumes it, claimed 2026-10-28. All ten are drafted: `EPIC-130 The Reference Spot` (the gate, and home of the block-level decisions), `EPIC-131 The Vectorised Engine`, `EPIC-132 Trees`, `EPIC-133 Isomorphism and Memory`, `EPIC-134 The Solve API`, `EPIC-135 The Browser Facade`, `EPIC-136 Threads in the Browser`, `EPIC-137 The App`, `EPIC-138 Solve from a Hand`, `EPIC-139 Bunching from Data`. The docs live in pkcore `docs/epics/` until the `pksolver` repo exists (EPIC-130 item 0a moves them). Block full.
 - **EPIC-140 through EPIC-149** — pkcore fifth internal block, opened 2026-12-24. `EPIC-140 The Solvability Ladder` (claimed 2026-12-24, Planned — a game with dials, `LadderGame`, and a harness that solves a ladder of small poker variants and reports size, cost to solve, and how many hands a solver needs before its edge shows over luck; see [`EPIC-140_The_Solvability_Ladder.md`](https://github.com/ImperialBower/pkcore/blob/main/docs/epics/EPIC-140_The_Solvability_Ladder.md)).
 - **EPIC-150 through EPIC-159** — `bower`, registered 2026-12-26. None used yet. Its earlier EPICs keep their numbers; see [Outside the policy](#outside-the-policy).
-- Future downstream repos (`pkspectator`, `pktui`, etc.) get their own ten-block if/when they accumulate internal EPICs — claim the next free block, `EPIC-160` through `EPIC-169`, here.
+- **EPIC-160 through EPIC-169** — `pktoy-cycle`, registered 2026-12-27. In use: `EPIC-160 The Three-Card Cycle` (In progress, live since 2026-12-27: five lessons on regret matching, and the game they need; the document is in `pktoy-cycle/docs/`). pktoy-kuhn's `EPIC-WEB-NN` run stays outside the blocks.
+- Future downstream repos (`pkspectator`, `pktui`, etc.) get their own ten-block if/when they accumulate internal EPICs — claim the next free block, `EPIC-170` through `EPIC-179`, here.
 
 ## Outside the policy
 

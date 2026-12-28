@@ -34,8 +34,8 @@ No goal orders this list: the only one,
 8. **EPIC-111, Views** (bowery) — the first shared drawings for the theory
    book's pages; three later steps wait on it.
    [EPIC-111](https://github.com/ImperialBower/bowery/blob/main/docs/EPIC-111_Views.md)
-9. **EPIC-31, Lab Specs** (bower, pktoy-leduc, pktoy-kuhn) — can start in
-   `pktoy-leduc` now, without waiting for EPIC-111.
+9. **EPIC-31, Lab Specs** (bower, pktoy-kuhn) — the `pktoy-leduc` part is
+   merged (`8b70c0a`). `pktoy-kuhn` is next; it need not wait for EPIC-111.
    [EPIC-31](https://github.com/ImperialBower/bower/blob/main/docs/EPIC-31_Lab_Specs.md)
 10. **EPIC-45, Bot Evaluation Format** (pkdealer) — 🤖 looks unblocked. It waits
     on a deck-replay call named `set_next_deck`; pkcore has had
@@ -57,7 +57,8 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 | Any time | pkdealer, pktui, pkarena0-web | `0.25.1` | |
 | Any time | pkkuhn-mental | `0.23` | Dependabot's [PR #3](https://github.com/ImperialBower/pkkuhn-mental/pull/3) goes only to `0.25.1` |
 | Any time | pkgto-web, pkcore.js | `0.11.0` | Furthest behind, so expect code changes. pkcore.js uses `store`, which changed in `0.23` and `0.24` |
-| None | pktoy-leduc | `0.26.0` | `cargo update` takes `0.26.2` |
+| None | pktoy-cycle | `0.27.1` | |
+| None | pktoy-leduc | `0.27.0` | |
 | None | pktoy-kuhn | `0.27.0` | |
 | None | pkmental | path | Follows the source |
 
@@ -65,8 +66,11 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 
 - **The theory book.** Order in
   [`theory-book-concept.md`](concepts/theory-book-concept.md) § 7: the page
-  stack (in the dev-playbook), EPIC-111 (bowery), EPIC-31 (bower), then a new
-  `pktoy-cycle` repository, then the two toy games under the stack. The book
+  stack (in the dev-playbook; built 27 December, except the parts that wait
+  for the next two), EPIC-111 (bowery), EPIC-31 (bower; its pktoy-leduc part
+  is merged), then the two toy games under the stack. `pktoy-cycle` is live;
+  [EPIC-160](https://github.com/ImperialBower/pktoy-cycle/blob/main/docs/EPIC-160_The_Three_Card_Cycle.md)
+  waits only for a reader who knows no maths, and then two links. The book
   itself starts with two spikes in bower:
   [EPIC-32](https://github.com/ImperialBower/bower/blob/main/docs/EPIC-32_SPIKE_Plain_Book.md) and
   [EPIC-33](https://github.com/ImperialBower/bower/blob/main/docs/EPIC-33_SPIKE_Formula_Links.md), which need not wait.
@@ -220,7 +224,8 @@ adaptive-bots bug it lists is fixed ·
 | pkkuhn-mental | `114faa2` | [2026-12-13](https://github.com/ImperialBower/pkkuhn-mental/blob/main/BACKLOG.md) |
 | pkgto-web | `064015e` | None |
 | pktoy-kuhn | `dc91d17` | None |
-| pktoy-leduc | `243eb06` | None |
+| pktoy-cycle | `bb94341` | None |
+| pktoy-leduc | `61645a0` | None |
 | pktui | `44731df` | None |
 | pkcore.py | `dad6de4` | None |
 | pkcore.js | `8a7aa05` | None |

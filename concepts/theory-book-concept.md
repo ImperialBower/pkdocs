@@ -2,7 +2,7 @@
 
 - **Written:** 26 December 2026 (concept 0.4)
 - **Read against:** pkkuhn-web `64c4b2d`, pkleduc-web `eea9582`, pkcore `3cec841` (0.26.1), bowery `0400b2b`, bower `8c73f57`, folkengine/.claude `859ddb3`
-- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0) and pkcore `7140b631` (0.27.1)
+- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0)
 
 **Game theory for non-mathematicians: a page per toy game now, one checked book later**
 Concept doc 0.4 · 26 December 2026 · ImperialBower
@@ -25,8 +25,8 @@ EPIC-33 are bower's, in `bower/docs/`.
 
 pkkuhn-web and pkleduc-web teach the game and show the answer: a strategy
 grid, and exploitability falling. When this was written the algorithm itself
-was still a "Train" button, and a reader never saw a regret. That still holds
-for Leduc. Kuhn now has a math page (§ 0, The Kuhn math page).
+was still a "Train" button, and a reader never saw a regret. Both now have a
+math page that shows them (§ 0, The Kuhn math page and The Leduc math page).
 
 The aim is to take a non-mathematician from "why randomize?" to
 counterfactual regret, in a theoretical way, with every idea backed by a
@@ -58,13 +58,36 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 
 | Repository | Game | Teaches | State |
 |---|---|---|---|
-| `pktoy-cycle` | The three-card cycle | Regret matching | New. The first to build |
+| `pktoy-cycle` | The three-card cycle | Regret matching | Live since 27 December 2026, with five lessons. Left: a reader who knows no maths, then links from the Kuhn and Leduc pages. EPIC-160, in its own `docs/` |
 | `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
-| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. To add: the algorithm race, exploit the half-trained bot (§ 6) |
+| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6) |
 | `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
 
 The other games of § 3 get repositories as they are wanted. Three piles is
 either `pktoy-piles` or a second mode of `pktoy-cycle`; not decided.
+
+### Where the teaching games live
+
+Decided 27 December 2026: a game that exists only to teach starts inside the
+repository of the page that uses it. The three-card cycle goes in
+`pktoy-cycle`. Kuhn and Leduc stay in pkcore.
+
+The game is a module of its own, with its own Rust tests. It uses pkcore, and
+nothing from the page or from `wasm-bindgen`, so that it can move out
+unchanged. When a second page or the book needs it, it moves to a shared
+library. Two others were weighed: a library from the start (`pktoy-games`),
+which adds a release step while the lessons still change, and pkcore, whose
+public API would fill with games that no poker program needs.
+
+Checked the same day with a throwaway crate on pkcore 0.27.1 from crates.io: a
+game written outside pkcore runs on `Cfr`, `ExternalSampling`, `BestResponse`
+and `ProfileValue`, and builds for wasm.
+
+**The cycle needs unequal wins.** With every win worth 1, equal thirds is both
+where CFR starts and the answer, so every regret stays at 0 and the page has
+nothing to show. When J's win over K is worth 2, the first step gives regrets
+of 1/3, 0 and -1/3, and the average goes to 1/4 J, 1/2 Q, 1/4 K. The bigger
+prize is J's, but the card to play more is Q, which beats J.
 
 The playbook stack keeps a technical key (`rust-page`), since nothing in
 it is about poker.
@@ -82,6 +105,14 @@ sets, and CFR one step at a time.
 It was built before the page stack and before bowery's views, so it draws its
 own pictures and keeps its prose in the HTML. Habits 2 and 4 of § 2 are still
 owed there. The order of work in § 7 does not change.
+
+### The Leduc math page
+
+Added 27 December 2026. `pktoy-leduc` 0.3.0 has the same kind of page,
+[`math.html`](https://imperialbower.github.io/pktoy-leduc/math.html), also with
+seven lessons: size, the public card, the price of a call, mixing, the value of
+the game, leaks, and CFR beside CFR+. It has no EPIC. Like Kuhn's, it draws its
+own pictures and keeps its prose in the HTML.
 
 ### The rename
 
@@ -166,7 +197,8 @@ scrubber.
 ### Four habits for stage 1
 
 They are what make the later consolidation a move and not a rewrite. The
-page stack scaffolds all four.
+page stack states all four as rules in each page's `CLAUDE.md`; it adds the
+views and the test fixture once they exist.
 
 1. **One shim shape.** Every page asks its solver the same few things:
    step, the regrets at an information set, the current and average
@@ -234,9 +266,9 @@ was written. No sizes are given because none was computed.
 | Piece | Where | State |
 |---|---|---|
 | Generic solver | pkcore `analysis::tabular::Cfr<G: ExtensiveGame>`; `KuhnGame` and `LeducGame` both implement the trait | Landed. pktoy-leduc and pktoy-kuhn's math page use it; pktoy-kuhn's trainer still uses the older `KuhnCfr` |
-| Per-information-set internals | `Cfr::table()` → `InfoNode::regret()`, `strategy_sum()`, `current_strategy()`, `average_strategy()` | Landed. pktoy-kuhn's math page shows them (lesson 7); pktoy-leduc does not |
-| Best response | `BestResponse::value`, `::strategy`, `::nash_gap` | Landed. pktoy-kuhn's math page shows the gap and the best reply; pktoy-leduc shows the gap only |
-| Worth of a strategy, and of each action | `ProfileValue::of`, `::actions` | Landed in pkcore 0.27.0. pktoy-kuhn's math page uses it |
+| Per-information-set internals | `Cfr::table()` → `InfoNode::regret()`, `strategy_sum()`, `current_strategy()`, `average_strategy()` | Landed. Both math pages show them (lesson 7) |
+| Best response | `BestResponse::value`, `::strategy`, `::nash_gap` | Landed. pktoy-kuhn's math page shows the gap and the best reply; pktoy-leduc's shows the gap |
+| Worth of a strategy, and of each action | `ProfileValue::of`, `::actions` | Landed in pkcore 0.27.0. Both math pages use it |
 | Other solvers | `FictitiousPlay`, `ExternalSampling`, `Convergence` | Landed; no app uses them |
 | Games beyond Kuhn and Leduc (§ 3) | — | Absent from pkcore. Each needs an `ExtensiveGame` implementation and then gets every solver and the best-response check. A move both players make at once is two turns where the second does not see the first |
 | One game with dials | pkcore EPIC-140, The Solvability Ladder: `LadderGame` (ranks, copies, board card, raise cap, bet sizes) | Planned 24 Dec 2026, nothing built. Its Kuhn and Leduc rungs must match `KuhnGame` and `LeducGame`; a ranks dial is what big Kuhn needs. The two ladders should point at each other |
@@ -244,7 +276,7 @@ was written. No sizes are given because none was computed.
 | Math in three targets | bower `DESIGN_Math.md`: `mdbook-katex`, `$…$` | Applied to `rust4failures`. Nothing fails the build on bad math |
 | Reader input | bower EPIC-25, the REPL control | Shipped; binds its transcript to a step |
 | A drawing crate for the poker books | bower EPIC-18 spike, recommendation M7 | Spike closed. bowery EPIC-111 (`bowery-views`) is that crate; Planned |
-| A playbook for a page repo | `/dev-playbook`, nine stacks | None builds wasm, runs a browser test or deploys a site. `EPIC_Playbook_Page_Stack.md`; Planned |
+| A playbook for a page repo | `/dev-playbook`, the `rust-page` stack | Built 27 December 2026 (`23b2c19`). Its first real repository is `pktoy-cycle`, live the same day. Still to come: the lab fixture (EPIC-31) and the widget pin (EPIC-111). `EPIC_Playbook_Page_Stack.md` |
 | The two page repos as playbook repos | pkkuhn-web, pkleduc-web | Neither has `ayce`, the seven phases, a security scan or `.tool-versions`. They differ in lint, Rust tests in CI, Playwright version and what CI builds |
 | The size of the table engine | bowery 0.4.0's wasm | 1,296,985 bytes. A page that shows a chart should not load it; hence a separate views module |
 | Checked numbers in prose | bower EPIC-23, Sage | Planned, nothing built, Sage not installed |
@@ -308,13 +340,15 @@ is a stage 2 question.
 First, and independent of the rest: **the rename** (§ 0, The rename). Done.
 
 1. **The page stack** in `/dev-playbook`, extracted from the two page
-   repos. `EPIC_Playbook_Page_Stack.md`.
+   repos. `EPIC_Playbook_Page_Stack.md`. Built 27 December 2026, except the
+   parts that wait for 2 and 3.
 2. **The first views** in bowery: `bowery-views`, with cards and bars.
    `EPIC-111_Views.md`.
 3. **The lab fixture**, so tests name parts. `EPIC-31_Lab_Specs.md`. It can
    start in pkleduc-web before 1 and 2 are done; the stack then ships it.
-4. **`pktoy-cycle`**: a new repo scaffolded from 1, drawing with 2, on the
-   three-card cycle. It needs that game as an `ExtensiveGame`.
+4. **`pktoy-cycle`**: a new page repo scaffolded from 1, with the three-card
+   cycle in it as an `ExtensiveGame` (§ 0, Where the teaching games live).
+   Live since 27 December 2026. It draws its own pictures until 2 exists.
 5. **`pktoy-leduc`, then `pktoy-kuhn`, brought under the stack** by the
    update flow, offer by offer. `pktoy-kuhn`'s trainer also moves to the
    generic `Cfr<KuhnGame>`; its math page already uses it.
@@ -371,8 +405,9 @@ check would catch it.
    views crate is `bowery-views`.
 7. Which of the added games get a page, and which only a figure in
    another page?
-8. Where do the games that are not poker live: pkcore's `games/`, or each
-   page's own shim? Not in `bowery-views`, which holds no game.
+8. Where do the games that are not poker live? Settled: in the page's own
+   repository, until something else needs them (§ 0, Where the teaching games
+   live).
 9. Three-player Kuhn does not fit pkcore's `ExtensiveGame` as it stands:
    the trait is documented as two-player zero-sum and `payoff` returns
    `[f64; 2]` (`src/games/extensive.rs:50`, `:225`, at `3cec841`). Widen the
