@@ -53,7 +53,6 @@ committed, not after.
 |---|---|---|---|---|---|
 | [`pksolver-epics.md`](specs/pksolver-epics.md) | The solver block as first drafted | pksolver (not created), pkgto-web, pkcore | 28 Oct 2026 | Superseded by EPIC-130 to 139 in pkcore `docs/epics/` | Yes |
 | [`pkgto-web-solver-roadmap.md`](specs/pkgto-web-solver-roadmap.md) | The roadmap the block above expands | pkgto-web, pkcore | 28 Oct 2026 | Expanded by the same EPICs | Yes |
-| [`pktoy-move-plan.md`](specs/pktoy-move-plan.md) | The steps that move the three toy-game pages into one `pktoy` repository | pktoy (not created), pktoy-cycle, pktoy-kuhn, pktoy-leduc, pkcore, bower, bowery | 28 Dec 2026 | Planned | Yes |
 | [`pkmine-spec.md`](specs/pkmine-spec.md) | A hand-history warehouse on pkcore | pkmine (not created), pkcore, pkdealer | 23 Oct 2026 | Planned | Yes |
 
 ### `reference/`
