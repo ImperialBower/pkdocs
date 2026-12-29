@@ -2,7 +2,7 @@
 
 - **Written:** 28 December 2026 (concept 0.1)
 - **Read against:** pktoy-cycle `f9faf86` (0.1.0), pktoy-kuhn `ca18251` (0.4.1), pktoy-leduc `cf603e2` (0.3.0), pkcore `29798db0`, bower `b8f1c5d`, bowery `336d618`
-- **State:** Current. Approved and built 28 December 2026: `pktoy` 0.7.0 holds the three games, and the old addresses redirect. Left: archive the old repositories, and share the style and page code (§ 9, step 7)
+- **State:** Current. Approved and built 28 December 2026: `pktoy` 0.7.0 holds the three games, and the old addresses redirect. The style and the page code are shared since 0.7.2 (§ 9, step 7). Left: archive pktoy-kuhn and pktoy-leduc
 
 **The three toy-game pages move into one repository, `pktoy`, with one site.**
 
@@ -253,6 +253,8 @@ These began as the writer's calls. All were agreed with the document on
 
 ## 12. Open questions
 
-1. Does an archived repository still serve its Pages site? (§ 6)
+1. Does an archived repository still serve its Pages site? (§ 6) **Yes.**
+   pktoy-cycle was archived on 28 December 2026, and its redirects still
+   worked more than ten minutes later.
 2. Three piles: a mode of the cycle, or `games/piles`? Open before this
    document, and now a smaller question.

@@ -200,8 +200,7 @@ adaptive-bots bug it lists is fixed ·
   harness over both backends. 1 Dependabot pull request.
 - **pktui** — the move to pkcore `0.25.1` is on `main`, still under Unreleased.
 - **pktoy** — [backlog](https://github.com/ImperialBower/pktoy/blob/main/BACKLOG.md)
-  (Leduc's), sharing the style and page code
-  ([move plan](https://github.com/ImperialBower/pktoy/blob/main/docs/pktoy-move-plan.md), Tasks 7 and 8), and one check left on
+  (Leduc's), and one check left on
   [EPIC-WEB-05](https://github.com/ImperialBower/pktoy/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md),
   the math page: ask someone who knows only the rules to read lessons 1 to 4 and
   say why a Jack bluffs 1/3.
@@ -224,7 +223,7 @@ adaptive-bots bug it lists is fixed ·
 | pkmental | `763b069` | None |
 | pkkuhn-mental | `114faa2` | [2026-12-13](https://github.com/ImperialBower/pkkuhn-mental/blob/main/BACKLOG.md) |
 | pkgto-web | `064015e` | None |
-| pktoy | `v0.7.0` | [2026-12-28](https://github.com/ImperialBower/pktoy/blob/main/BACKLOG.md) |
+| pktoy | `v0.7.2` | [2026-12-28](https://github.com/ImperialBower/pktoy/blob/main/BACKLOG.md) |
 | pktui | `44731df` | None |
 | pkcore.py | `dad6de4` | None |
 | pkcore.js | `8a7aa05` | None |
