@@ -2,7 +2,7 @@
 
 - **Written:** 26 December 2026 (concept 0.4)
 - **Read against:** pkkuhn-web `64c4b2d`, pkleduc-web `eea9582`, pkcore `3cec841` (0.26.1), bowery `0400b2b`, bower `8c73f57`, folkengine/.claude `859ddb3`
-- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0). § 0 noted 28 December 2026: the pages move into one repository, see `pktoy-one-repo-concept.md`
+- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0). § 0 noted 28 December 2026: the pages move into one repository, see `pktoy-one-repo-concept.md`. Done the same day: `pktoy` 0.7.0
 
 **Game theory for non-mathematicians: a page per toy game now, one checked book later**
 Concept doc 0.4 · 26 December 2026 · ImperialBower
@@ -35,10 +35,12 @@ graphic the reader can move.
 It happens in two stages. This was decided on 25 December 2026, after the
 book-first plan below had been drawn up.
 
-> **Changed 28 December 2026.** The pages move into one repository, `pktoy`,
-> with one site: [`pktoy-one-repo-concept.md`](pktoy-one-repo-concept.md).
+> **Changed 28 December 2026.** The pages were moved into one repository,
+> [`pktoy`](https://github.com/ImperialBower/pktoy), with one site,
+> <https://imperialbower.github.io/pktoy/>: [`pktoy-one-repo-concept.md`](pktoy-one-repo-concept.md).
 > Its § 8 says what changes in § 7 here. "Each in its own repository" below
-> is the plan as it was. Nothing is moved yet.
+> is the plan as it was. A page below that is named `pktoy-<game>` was moved to
+> `games/<game>` and `www/<game>` there, and its old address redirects.
 
 **Stage 1, now: a page per toy game, each in its own repository, named
 `pktoy-<game>`.** "Toy game" is the literature's term for a game small
@@ -61,15 +63,15 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 
 ### The pages
 
-| Repository | Game | Teaches | State |
+| In `pktoy` | Game | Teaches | State |
 |---|---|---|---|
-| `pktoy-cycle` | The three-card cycle | Regret matching | Live since 27 December 2026: a game against three opponents, and five lessons. Left: a reader who knows no maths, then links from the Kuhn and Leduc pages. EPIC-160, in its own `docs/` |
-| `pktoy-kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
-| `pktoy-leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6). Planned 28 December 2026: EPIC-170, a third page on what each sampling method plays in one walk, with the race; it waits for pkcore EPIC-141 |
-| `pktoy-clairvoyance` | The clairvoyance game | Why bluff | New |
+| `cycle` | The three-card cycle | Regret matching | Live since 27 December 2026: a game against three opponents, and five lessons. Left: a reader who knows no maths. EPIC-160 |
+| `kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
+| `leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6). Planned 28 December 2026: EPIC-170, a third page on what each sampling method plays in one walk, with the race; it waits for pkcore EPIC-141 |
+| `clairvoyance` | The clairvoyance game | Why bluff | New |
 
-The other games of § 3 get repositories as they are wanted. Three piles is
-either `pktoy-piles` or a second mode of `pktoy-cycle`; not decided.
+The other games of § 3 get folders as they are wanted. Three piles is
+either a game of its own or a second mode of the cycle; not decided.
 
 ### Where the teaching games live
 
@@ -100,9 +102,9 @@ it is about poker.
 ### The Kuhn math page
 
 Added 27 December 2026. `pktoy-kuhn` 0.4.0 has a second page,
-[`math.html`](https://imperialbower.github.io/pktoy-kuhn/math.html), with seven
+[`math.html`](https://imperialbower.github.io/pktoy/kuhn/math.html), with seven
 short lessons. Its plan is
-[`EPIC-WEB-05`](https://github.com/ImperialBower/pktoy-kuhn/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md).
+[`EPIC-WEB-05`](https://github.com/ImperialBower/pktoy/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md).
 It covers much of chapters 2 to 8 of the ladder (§ 3), using Kuhn alone: what a
 bluff costs, indifference, the equilibrium family, best response, information
 sets, and CFR one step at a time.
@@ -114,7 +116,7 @@ owed there. The order of work in § 7 does not change.
 ### The Leduc math page
 
 Added 27 December 2026. `pktoy-leduc` 0.3.0 has the same kind of page,
-[`math.html`](https://imperialbower.github.io/pktoy-leduc/math.html), also with
+[`math.html`](https://imperialbower.github.io/pktoy/leduc/math.html), also with
 seven lessons: size, the public card, the price of a call, mixing, the value of
 the game, leaks, and CFR beside CFR+. It has no EPIC. Like Kuhn's, it draws its
 own pictures and keeps its prose in the HTML.
@@ -351,15 +353,15 @@ First, and independent of the rest: **the rename** (§ 0, The rename). Done.
    `EPIC-111_Views.md`.
 3. **The lab fixture**, so tests name parts. `EPIC-31_Lab_Specs.md`. It can
    start in pkleduc-web before 1 and 2 are done; the stack then ships it.
-4. **`pktoy-cycle`**: a new page repo scaffolded from 1, with the three-card
+4. **The cycle**: a new page repo scaffolded from 1 (it was `pktoy-cycle`), with the three-card
    cycle in it as an `ExtensiveGame` (§ 0, Where the teaching games live).
    Live since 27 December 2026. It draws its own pictures until 2 exists.
-5. **`pktoy-leduc`, then `pktoy-kuhn`, brought under the stack** by the
-   update flow, offer by offer. `pktoy-kuhn`'s trainer also moves to the
+5. **Leduc, then Kuhn, brought under the stack.** Done 28 December 2026, by
+   moving both into `pktoy`. Left: Kuhn's trainer moves to the
    generic `Cfr<KuhnGame>`; its math page already uses it.
 6. **The next views**: the strategy grid and the convergence chart. Then
    the Kuhn and Leduc pages take § 6's additions and stop drawing their own.
-7. **`pktoy-clairvoyance`**, the why-bluff page.
+7. **`clairvoyance`** in `pktoy`, the why-bluff page.
 
 ### Stage 2 — the book
 

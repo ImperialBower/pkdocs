@@ -43,8 +43,8 @@ committed, not after.
 
 | Document | About | Spans | Written | State | Publish |
 |---|---|---|---|---|---|
-| [`theory-book-concept.md`](concepts/theory-book-concept.md) | A page per toy game now, one checked book later | pktoy-kuhn, pktoy-leduc, bowery, bower, pkcore, the dev-playbook | 26 Dec 2026 | Current | Yes |
-| [`pktoy-one-repo-concept.md`](concepts/pktoy-one-repo-concept.md) | The three toy-game pages in one repository with one site | pktoy-cycle, pktoy-kuhn, pktoy-leduc, pkcore, bower, bowery, the dev-playbook | 28 Dec 2026 | Planned | Yes |
+| [`theory-book-concept.md`](concepts/theory-book-concept.md) | A page per toy game now, one checked book later | pktoy, bowery, bower, pkcore, the dev-playbook | 26 Dec 2026 | Current | Yes |
+| [`pktoy-one-repo-concept.md`](concepts/pktoy-one-repo-concept.md) | The three toy-game pages in one repository with one site | pktoy, pkcore, bower, bowery, the dev-playbook | 28 Dec 2026 | Current | Yes |
 | [`project-dante.md`](concepts/project-dante.md) | A code name; the details are private | None | 26 Dec 2026 | Placeholder | Name only |
 
 ### `specs/`
@@ -59,8 +59,8 @@ committed, not after.
 
 | Document | About | Used by | Written | State | Publish |
 |---|---|---|---|---|---|
-| [`cfr-variants-reference.md`](reference/cfr-variants-reference.md) | CFR, CFR+, Linear CFR and DCFR, with sources | pkcore, pksolver, pktoy-kuhn, pktoy-leduc | 24 Dec 2026 | Current | Yes |
-| [`cfr-sampling-reference.md`](reference/cfr-sampling-reference.md) | Vanilla CFR, chance, outcome, external and public chance sampling, with sources and measurements on Kuhn and Leduc | pkcore, pksolver, pktoy-leduc, pktoy-kuhn | 28 Dec 2026 | Current | Yes |
+| [`cfr-variants-reference.md`](reference/cfr-variants-reference.md) | CFR, CFR+, Linear CFR and DCFR, with sources | pkcore, pksolver, pktoy | 24 Dec 2026 | Current | Yes |
+| [`cfr-sampling-reference.md`](reference/cfr-sampling-reference.md) | Vanilla CFR, chance, outcome, external and public chance sampling, with sources and measurements on Kuhn and Leduc | pkcore, pksolver, pktoy | 28 Dec 2026 | Current | Yes |
 | [`epic-numbering.md`](reference/epic-numbering.md) | Which repository owns which EPIC numbers, and the next free ones | Every repository with EPICs | 26 Dec 2026 | Current | Yes |
 | [`hand-data-sources.md`](reference/hand-data-sources.md) | Open sources of real and generated hands | pkcore, pkmine | 19 Oct 2026 | Current, except the `phh` feature it describes is not on pkcore `main` | Yes |
 | [`pkcore-on-arduino.md`](reference/pkcore-on-arduino.md) | Spike: pkcore does not fit on an Arduino; ckc-rs does, after three fixes | pkcore, ckc-rs | 26 Sep 2026 | Findings. The spike workspace was not pushed | Yes |

@@ -41,8 +41,7 @@ FIRST = {
     "pkcore.py": ["test"],
     "pkarena0-web": ["test"],
     "pkgto-web": [],  # has no CI on pull requests
-    "pktoy-kuhn": ["test"],
-    "pktoy-leduc": ["playwright", "rust"],
+    "pktoy": ["Lint, test, docs"],
 }
 REST = {
     "pkdocs": [],  # has no CI

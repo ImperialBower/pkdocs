@@ -34,8 +34,8 @@ No goal orders this list: the only one,
 8. **EPIC-111, Views** (bowery) — the first shared drawings for the theory
    book's pages; three later steps wait on it.
    [EPIC-111](https://github.com/ImperialBower/bowery/blob/main/docs/EPIC-111_Views.md)
-9. **EPIC-31, Lab Specs** (bower, pktoy-kuhn) — the `pktoy-leduc` part is
-   merged (`8b70c0a`). `pktoy-kuhn` is next; it need not wait for EPIC-111.
+9. **EPIC-31, Lab Specs** (bower, pktoy) — the Leduc part is
+   merged. The Kuhn part is next, now inside `pktoy`; it need not wait for EPIC-111.
    [EPIC-31](https://github.com/ImperialBower/bower/blob/main/docs/EPIC-31_Lab_Specs.md)
 10. **EPIC-45, Bot Evaluation Format** (pkdealer) — 🤖 looks unblocked. It waits
     on a deck-replay call named `set_next_deck`; pkcore has had
@@ -57,9 +57,7 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 | Any time | pkdealer, pktui, pkarena0-web | `0.25.1` | |
 | Any time | pkkuhn-mental | `0.23` | Dependabot's [PR #3](https://github.com/ImperialBower/pkkuhn-mental/pull/3) goes only to `0.25.1` |
 | Any time | pkgto-web, pkcore.js | `0.11.0` | Furthest behind, so expect code changes. pkcore.js uses `store`, which changed in `0.23` and `0.24` |
-| None | pktoy-cycle | `0.27.1` | |
-| None | pktoy-leduc | `0.27.0` | |
-| None | pktoy-kuhn | `0.27.0` | |
+| None | pktoy | `0.27.1` | One pin for the three games |
 | None | pkmental | path | Follows the source |
 
 ### Shared work
@@ -67,9 +65,10 @@ pkcore is `0.26.2` on `main`, `0.26.1` on crates.io.
 - **The theory book.** Order in
   [`theory-book-concept.md`](concepts/theory-book-concept.md) § 7: the page
   stack (in the dev-playbook; built 27 December, except the parts that wait
-  for the next two), EPIC-111 (bowery), EPIC-31 (bower; its pktoy-leduc part
-  is merged), then the two toy games under the stack. `pktoy-cycle` is live;
-  [EPIC-160](https://github.com/ImperialBower/pktoy-cycle/blob/main/docs/EPIC-160_The_Three_Card_Cycle.md)
+  for the next two), EPIC-111 (bowery), EPIC-31 (bower; its Leduc part
+  is merged). The three toy games are one repository and one site since
+  28 December, all on the stack: [`pktoy`](https://github.com/ImperialBower/pktoy);
+  [EPIC-160](https://github.com/ImperialBower/pktoy/blob/main/docs/EPIC-160_The_Three_Card_Cycle.md)
   waits only for a reader who knows no maths, and then two links. The book
   itself starts with two spikes in bower:
   [EPIC-32](https://github.com/ImperialBower/bower/blob/main/docs/EPIC-32_SPIKE_Plain_Book.md) and
@@ -200,8 +199,10 @@ adaptive-bots bug it lists is fixed ·
 - **pkmental** — after the engine glue: a Bayer–Groth shuffle, and one test
   harness over both backends. 1 Dependabot pull request.
 - **pktui** — the move to pkcore `0.25.1` is on `main`, still under Unreleased.
-- **pktoy-kuhn** — one check left on
-  [EPIC-WEB-05](https://github.com/ImperialBower/pktoy-kuhn/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md),
+- **pktoy** — [backlog](https://github.com/ImperialBower/pktoy/blob/main/BACKLOG.md)
+  (Leduc's), sharing the style and page code
+  ([move plan](https://github.com/ImperialBower/pktoy/blob/main/docs/pktoy-move-plan.md), Tasks 7 and 8), and one check left on
+  [EPIC-WEB-05](https://github.com/ImperialBower/pktoy/blob/main/docs/EPIC-WEB-05_Learn_The_Math.md),
   the math page: ask someone who knows only the rules to read lessons 1 to 4 and
   say why a Jack bluffs 1/3.
 - **pkgto-web** — becomes the pksolver app (EPIC-137).
@@ -223,9 +224,7 @@ adaptive-bots bug it lists is fixed ·
 | pkmental | `763b069` | None |
 | pkkuhn-mental | `114faa2` | [2026-12-13](https://github.com/ImperialBower/pkkuhn-mental/blob/main/BACKLOG.md) |
 | pkgto-web | `064015e` | None |
-| pktoy-kuhn | `dc91d17` | None |
-| pktoy-cycle | `bb94341` | None |
-| pktoy-leduc | `61645a0` | None |
+| pktoy | `v0.7.0` | [2026-12-28](https://github.com/ImperialBower/pktoy/blob/main/BACKLOG.md) |
 | pktui | `44731df` | None |
 | pkcore.py | `dad6de4` | None |
 | pkcore.js | `8a7aa05` | None |

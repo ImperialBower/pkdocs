@@ -12,8 +12,7 @@
     {"name": "pkkuhn-mental", "epics": "shared", "pointer": false},
     {"name": "pkspectator", "pointer": false},
     {"name": "pkgto-web", "pointer": false},
-    {"name": "pktoy-kuhn", "pointer": false},
-    {"name": "pktoy-leduc", "pointer": false},
+    {"name": "pktoy", "epics": "shared", "pointer": false},
     {"name": "pktui", "pointer": false},
     {"name": "pkcore.py", "pointer": false},
     {"name": "pkcore.js", "pointer": false},
@@ -21,7 +20,7 @@
     {"name": "ckc-rs", "pointer": false}
   ],
   "planned": ["pksolver", "pkmine", "pkgate"],
-  "renamed": {"pkkuhn-web": "pktoy-kuhn", "pkleduc-web": "pktoy-leduc"},
+  "renamed": {"pkkuhn-web": "pktoy", "pkleduc-web": "pktoy", "pktoy-cycle": "pktoy", "pktoy-kuhn": "pktoy", "pktoy-leduc": "pktoy"},
   "known_overlaps": [
     {"epics": "20-24", "repos": ["pkcore", "pkdealer"], "pointer": true, "why": "pkcore holds a pointer to pkdealer's EPIC"},
     {"epics": "25", "repos": ["pkcore", "pkdealer"], "why": "both keep the number, see epic-numbering.md"},
