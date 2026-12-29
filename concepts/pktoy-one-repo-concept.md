@@ -118,7 +118,7 @@ The crates keep their names. So the wasm files keep their names
 
 The browser keeps saved data for each site host, not for each path. All the
 addresses are on `imperialbower.github.io`. So Leduc's saved training and its
-`pkleduc-web:rules-seen` key are still there after the move.
+`pktoy-leduc:rules-seen` key are still there after the move.
 
 ### The build
 
