@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect the signs of open work in every ImperialBower repository.
 
-Uses /align's repository list and loader, so it reads each repository at its
+Uses /pkalign's repository list and loader, so it reads each repository at its
 fetched default branch on origin and changes no checkout. It reports facts; it
 does not decide what is open.
 
@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-ALIGN = HERE.parent / "align"
+ALIGN = HERE.parent / "pkalign"
 sys.path.insert(0, str(ALIGN))
 from align import HISTORY, PKDOCS, Repo, run, text  # noqa: E402
 

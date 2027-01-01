@@ -1,23 +1,23 @@
 ---
-name: mega-backlog
-description: Build one backlog for the whole ImperialBower family - the open EPICs, bugs, tech debt, GitHub issues, pull requests, unreleased changes and stale version pins of every repository pkdocs covers - with the work that crosses repositories in the order it has to happen. Adds to the global /backlog, which covers one repository. Use when the user types /mega-backlog, /mega-backlog <repo ...> or /mega-backlog next [n], or asks "what is open across the repos", "what should I work on next across everything", or "which repos are waiting on a release".
+name: pkmega-backlog
+description: Build one backlog for the whole ImperialBower family - the open EPICs, bugs, tech debt, GitHub issues, pull requests, unreleased changes and stale version pins of every repository pkdocs covers - with the work that crosses repositories in the order it has to happen. Adds to the global /backlog, which covers one repository. Use when the user types /pkmega-backlog, /pkmega-backlog <repo ...> or /pkmega-backlog next [n], or asks "what is open across the repos", "what should I work on next across everything", or "which repos are waiting on a release".
 user-invocable: true
 argument-hint: "[repo ...] | next [n]"
-allowed-tools: Bash(python3 .claude/skills/mega-backlog/survey.py*) Read Grep Glob
+allowed-tools: Bash(python3 .claude/skills/pkmega-backlog/survey.py*) Read Grep Glob
 ---
 
-# /mega-backlog
+# /pkmega-backlog
 
-One backlog over every repository in `.claude/skills/align/repos.json`. Each
+One backlog over every repository in `.claude/skills/pkalign/repos.json`. Each
 repository's own backlog stays the authority on its items. This one says what
 is open where, what waits on what, and what to do first. It links; it does not
 copy.
 
 | Invocation | Does | Writes |
 |---|---|---|
-| `/mega-backlog` | Full survey | `BACKLOG.md` in pkdocs |
-| `/mega-backlog bowery pkcore` | Survey of those only, in the reply | Nothing |
-| `/mega-backlog next [n]` | The next `n` items across all of them, default 3 | Nothing |
+| `/pkmega-backlog` | Full survey | `BACKLOG.md` in pkdocs |
+| `/pkmega-backlog bowery pkcore` | Survey of those only, in the reply | Nothing |
+| `/pkmega-backlog next [n]` | The next `n` items across all of them, default 3 | Nothing |
 
 For the categories, the goal-file rules and the 🤖 marker, follow the global
 `/backlog` skill (`~/.claude/skills/backlog/SKILL.md`). Do not follow its steps
@@ -30,7 +30,7 @@ running `/backlog` there.
 From the pkdocs root:
 
 ```bash
-python3 .claude/skills/mega-backlog/survey.py
+python3 .claude/skills/pkmega-backlog/survey.py
 ```
 
 - For some repositories only, add `--only bowery,pkcore`.
@@ -104,7 +104,7 @@ for what `INDEX.md` marks "Name only".
 ```markdown
 # Backlog of the ImperialBower repositories
 
-> Written by `/mega-backlog` on <date>. Each repository's own backlog is the
+> Written by `/pkmega-backlog` on <date>. Each repository's own backlog is the
 > authority on its items. 🤖 marks a machine suggestion.
 
 ## Do next
@@ -125,7 +125,7 @@ for what `INDEX.md` marks "Name only".
 ```
 
 - Link with full `https://github.com/ImperialBower/<repo>/blob/main/<path>`
-  URLs. `/align` checks those, so a moved EPIC shows up as a dead link.
+  URLs. `/pkalign` checks those, so a moved EPIC shows up as a dead link.
 - Keep the first two columns of **Read at** in that form. The next survey reads
   them to say which repositories have not moved since.
 - Leave out a repository with nothing open, except in **Read at**.

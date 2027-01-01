@@ -1,29 +1,29 @@
 ---
-name: align
-description: Check that the documentation of every ImperialBower repository agrees with pkdocs and with the other repositories - EPIC numbers, pointers to pkdocs, links between repositories, old names, closed EPICs, and pkdocs claims that later commits made false. Reads each repository at its up-to-date main on origin, so a stale local checkout does not matter. Use when the user types /align or /align <repo>, or asks "are the repos in alignment", "what is out of date across the repos", or "did that change need a docs update elsewhere".
+name: pkalign
+description: Check that the documentation of every ImperialBower repository agrees with pkdocs and with the other repositories - EPIC numbers, pointers to pkdocs, links between repositories, old names, closed EPICs, and pkdocs claims that later commits made false. Reads each repository at its up-to-date main on origin, so a stale local checkout does not matter. Use when the user types /pkalign or /pkalign <repo>, or asks "are the repos in alignment", "what is out of date across the repos", or "did that change need a docs update elsewhere".
 user-invocable: true
 argument-hint: "[repo ...] [--worktree]"
-allowed-tools: Bash(python3 .claude/skills/align/align.py*) Read Grep Glob
+allowed-tools: Bash(python3 .claude/skills/pkalign/align.py*) Read Grep Glob
 ---
 
-# /align
+# /pkalign
 
 Reports where the documents of the repositories disagree. It does not fix
 anything until the user says so.
 
 The rules it checks against are in `INDEX.md` (where a document lives) and
 `reference/epic-numbering.md` (who owns which EPIC numbers). The repositories
-it covers are in `.claude/skills/align/repos.json`.
+it covers are in `.claude/skills/pkalign/repos.json`.
 
 ## 1. Run the checker
 
 From the pkdocs root:
 
 ```bash
-python3 .claude/skills/align/align.py
+python3 .claude/skills/pkalign/align.py
 ```
 
-- `/align bowery pkcore` → add `--only bowery,pkcore`.
+- `/pkalign bowery pkcore` → add `--only bowery,pkcore`.
 - To check edits before they are committed, add `--worktree`. A checkout that
   is behind, or on another branch, is still read from origin.
 

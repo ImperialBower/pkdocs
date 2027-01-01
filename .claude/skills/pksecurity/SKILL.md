@@ -1,17 +1,17 @@
 ---
-name: security
-description: Write a security report for the whole ImperialBower family - a level from 0 to 4 for each repository pkdocs covers, the evidence behind it, and ranked recommendations for hardening. Covers GitHub settings, branch protection, workflows, dependencies, secrets and publishing. Use when the user types /security, /security <repo ...>, or asks "how secure are the repos", "which repos need hardening", "what should I lock down first", or "did our security get better". Not a code review of a diff - that is /security-review.
+name: pksecurity
+description: Write a security report for the whole ImperialBower family - a level from 0 to 4 for each repository pkdocs covers, the evidence behind it, and ranked recommendations for hardening. Covers GitHub settings, branch protection, workflows, dependencies, secrets and publishing. Use when the user types /pksecurity, /pksecurity <repo ...>, or asks "how secure are the repos", "which repos need hardening", "what should I lock down first", or "did our security get better". Not a code review of a diff - that is /security-review.
 user-invocable: true
 argument-hint: "[repo ...]"
-allowed-tools: Bash(python3 .claude/skills/security/scan.py*) Read Grep Glob
+allowed-tools: Bash(python3 .claude/skills/pksecurity/scan.py*) Read Grep Glob
 ---
 
-# /security
+# /pksecurity
 
 | Invocation | Does | Writes |
 |---|---|---|
-| `/security` | Every repository in `.claude/skills/align/repos.json` | `SECURITY_REPORT_<YYYY-MM-DD>.md` in pkdocs, ignored by git |
-| `/security bowery pkcore` | Those only, in the reply | Nothing |
+| `/pksecurity` | Every repository in `.claude/skills/pkalign/repos.json` | `SECURITY_REPORT_<YYYY-MM-DD>.md` in pkdocs, ignored by git |
+| `/pksecurity bowery pkcore` | Those only, in the reply | Nothing |
 
 **The report stays local.** pkdocs is public and the report lists holes that
 are still open. Never stage it, copy it into a tracked file, publish it or open
@@ -25,7 +25,7 @@ recommendations say how; the user decides.
 From the pkdocs root:
 
 ```bash
-python3 .claude/skills/security/scan.py
+python3 .claude/skills/pksecurity/scan.py
 ```
 
 - For some repositories only, add `--only bowery,pkcore`.
@@ -107,7 +107,7 @@ the same day replaces that day's file; compare with the one it replaces.
 ```markdown
 # Security of the ImperialBower repositories
 
-> Written by `/security` on <date>. **Local only: do not commit.** Levels
+> Written by `/pksecurity` on <date>. **Local only: do not commit.** Levels
 > measure the controls around the code, not the code itself.
 
 ## Summary

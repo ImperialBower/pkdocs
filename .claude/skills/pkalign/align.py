@@ -224,7 +224,7 @@ class Check:
         """Old repository names and the old numbering registry, in live documents."""
         for repo in self.repos.values():
             for path, body in repo.docs.items():
-                if not LIVE.search(path) or HISTORY.search(path) or path.startswith(".claude/skills/align/"):
+                if not LIVE.search(path) or HISTORY.search(path) or path.startswith(".claude/skills/pkalign/"):
                     continue
                 lines = body.splitlines()
                 for number, line in enumerate(lines, 1):

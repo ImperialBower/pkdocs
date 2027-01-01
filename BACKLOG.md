@@ -1,6 +1,6 @@
 # Backlog of the ImperialBower repositories
 
-> Written by `/mega-backlog` on 26 December 2026. Each repository's own backlog
+> Written by `/pkmega-backlog` on 26 December 2026. Each repository's own backlog
 > is the authority on its items. 🤖 marks a machine suggestion. One private
 > repository is left out.
 

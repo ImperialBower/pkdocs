@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure the security controls of every ImperialBower repository.
 
-Uses /align's repository list and loader, so it reads each repository at its
+Uses /pkalign's repository list and loader, so it reads each repository at its
 fetched default branch on origin. GitHub's settings are read with GET requests
 through gh. It changes no checkout and no setting, and prints no secret.
 
@@ -27,7 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-ALIGN = Path(__file__).resolve().parent.parent / "align"
+ALIGN = Path(__file__).resolve().parent.parent / "pkalign"
 sys.path.insert(0, str(ALIGN))
 from align import PKDOCS, Repo, run, text  # noqa: E402
 

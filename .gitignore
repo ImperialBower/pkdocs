@@ -23,5 +23,5 @@ rustc-ice-*.txt
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-# Written by /security. This repository is public; the reports list open holes.
+# Written by /pksecurity. This repository is public; the reports list open holes.
 /SECURITY_REPORT*.md

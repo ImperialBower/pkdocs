@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bring every ImperialBower checkout that is on its default branch up to date.
 
-Uses /align's repository list. It fetches each checkout beside pkdocs, and
+Uses /pkalign's repository list. It fetches each checkout beside pkdocs, and
 fast-forwards those on the default branch. That is all it changes: it never
 switches branch, stashes, rebases, makes a merge commit, or pushes.
 
@@ -19,7 +19,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ALIGN = Path(__file__).resolve().parent.parent / "align"
+ALIGN = Path(__file__).resolve().parent.parent / "pkalign"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ALIGN))
 from align import PKDOCS, git, text  # noqa: E402
