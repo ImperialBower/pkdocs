@@ -2,7 +2,7 @@
 
 - **Written:** 28 December 2026 (concept 0.1)
 - **Read against:** pktoy-cycle `f9faf86` (0.1.0), pktoy-kuhn `ca18251` (0.4.1), pktoy-leduc `cf603e2` (0.3.0), pkcore `29798db0`, bower `b8f1c5d`, bowery `336d618`
-- **State:** Current. Approved and built 28 December 2026: `pktoy` 0.7.0 holds the three games, and the old addresses redirect. The style and the page code are shared since 0.7.2 (§ 9, step 7). Left: archive pktoy-kuhn and pktoy-leduc
+- **State:** Current. Approved and built 28 December 2026: `pktoy` 0.7.0 holds the three games, and the old addresses redirect. The style and the page code are shared since 0.7.2 (§ 9, step 7). All three old repositories are archived, and their redirects still work (checked 31 December 2026). Nothing is left
 
 **The three toy-game pages move into one repository, `pktoy`, with one site.**
 

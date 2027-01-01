@@ -2,7 +2,7 @@
 
 - **Written:** 26 December 2026 (concept 0.4)
 - **Read against:** pkkuhn-web `64c4b2d`, pkleduc-web `eea9582`, pkcore `3cec841` (0.26.1), bowery `0400b2b`, bower `8c73f57`, folkengine/.claude `859ddb3`
-- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0). § 0 noted 28 December 2026: the pages move into one repository, see `pktoy-one-repo-concept.md`. Done the same day: `pktoy` 0.7.0
+- **State:** Current. §§ 0, 4, 7 and 9 updated 27 December 2026 for pktoy-kuhn `dc91d17` (0.4.0), pkcore `7140b631` (0.27.1), pktoy-leduc `61645a0` (0.3.0), folkengine/.claude `23b2c19` and pktoy-cycle `bb94341` (0.1.0). § 0 noted 28 December 2026: the pages move into one repository, see `pktoy-one-repo-concept.md`. Done the same day: `pktoy` 0.7.0. §§ 0 and 4 updated 31 December 2026 for the Leduc methods page (`pktoy` 0.7.3, `08fd05d`)
 
 **Game theory for non-mathematicians: a page per toy game now, one checked book later**
 Concept doc 0.4 · 26 December 2026 · ImperialBower
@@ -67,7 +67,7 @@ checks bowery, so stage 1's views arrive in the book with little new work.
 |---|---|---|---|
 | `cycle` | The three-card cycle | Regret matching | Live since 27 December 2026: a game against three opponents, and five lessons. Left: a reader who knows no maths. EPIC-160 |
 | `kuhn` | Kuhn | Best response, equilibrium, trees, CFR | Exists; was pkkuhn-web. Its math page steps CFR and shows regrets, current and average strategy. To add: feel regret yourself (§ 6) |
-| `leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. To add: the algorithm race, exploit the half-trained bot (§ 6). Planned 28 December 2026: EPIC-170, a third page on what each sampling method plays in one walk, with the race; it waits for pkcore EPIC-141 |
+| `leduc` | Leduc | Scale, solver variants | Exists; was pkleduc-web. Its math page steps CFR and CFR+ and shows regrets. Its [methods page](https://imperialbower.github.io/pktoy/leduc/methods.html), added 29 December 2026, has a section each for CFR, CFR+, DCFR, Fictitious Play and external sampling. To add: the algorithm race, exploit the half-trained bot (§ 6). Planned 28 December 2026: EPIC-170, one more page, on what each sampling method plays in one walk, with the race; it waits for pkcore EPIC-141 |
 | `clairvoyance` | The clairvoyance game | Why bluff | New |
 
 The other games of § 3 get folders as they are wanted. Three piles is
@@ -276,7 +276,7 @@ was written. No sizes are given because none was computed.
 | Per-information-set internals | `Cfr::table()` → `InfoNode::regret()`, `strategy_sum()`, `current_strategy()`, `average_strategy()` | Landed. Both math pages show them (lesson 7) |
 | Best response | `BestResponse::value`, `::strategy`, `::nash_gap` | Landed. pktoy-kuhn's math page shows the gap and the best reply; pktoy-leduc's shows the gap |
 | Worth of a strategy, and of each action | `ProfileValue::of`, `::actions` | Landed in pkcore 0.27.0. Both math pages use it |
-| Other solvers | `FictitiousPlay`, `ExternalSampling`, `Convergence` | Landed; no app uses them |
+| Other solvers | `FictitiousPlay`, `ExternalSampling`, `Convergence` | Landed. `pktoy`'s Leduc methods page uses the first two; no app uses `Convergence` |
 | Games beyond Kuhn and Leduc (§ 3) | — | Absent from pkcore. Each needs an `ExtensiveGame` implementation and then gets every solver and the best-response check. A move both players make at once is two turns where the second does not see the first |
 | One game with dials | pkcore EPIC-140, The Solvability Ladder: `LadderGame` (ranks, copies, board card, raise cap, bet sizes) | Planned 24 Dec 2026, nothing built. Its Kuhn and Leduc rungs must match `KuhnGame` and `LeducGame`; a ranks dial is what big Kuhn needs. The two ladders should point at each other. Measured 28 Dec 2026 in a throwaway crate: on Leduc with 13 ranks, external, chance and outcome sampling all pass vanilla CFR at 10⁹ states, and with 3 ranks vanilla leads from 10⁷ states on, so a ranks dial from the Leduc rung is also what the algorithm race of § 6 needs ([`cfr-sampling-reference.md`](../reference/cfr-sampling-reference.md) § 3.7) |
 | Checked live block | bower EPIC-21, the `bowery` block | Shipped 25 Oct 2026. The kernel never sees the block |
