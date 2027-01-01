@@ -39,8 +39,9 @@ exact notation against the PDFs before encoding anything.
 - What a longer deck does for PCS: counted in public states, its lead over CS
   grows from 4 times to 10 times. Showing PCS in front probably needs many
   more public outcomes than one card gives, and the vector walk.
-- Every sampled number here is from a throwaway crate, not from pkcore code.
-  pkcore EPIC-141 builds the solvers and measures again.
+- The numbers of §§ 3.1 to 3.7 are from a throwaway crate. pkcore EPIC-141
+  built the solvers (`0.29.0`) and measured again (§ 3.8). Four of the five rows
+  agree. Chance sampling on Leduc is better in pkcore.
 
 ---
 
@@ -343,6 +344,44 @@ What the numbers say:
 So the hope that a longer deck shows PCS in front is not borne out, up to 13
 ranks and one public card.
 
+### 3.8 Measured again, with pkcore's own solvers
+
+Measured 31 December 2026 with pkcore 0.29.0 (EPIC-141), default `LeducGame`.
+The same budgets, seeds 1 to 10, and ε = 0.6.
+
+**Kuhn, by states visited.** Every row is the same as § 3.2 to four decimals,
+except ES at 10³: 0.1088 here, 0.1011 there.
+
+**Leduc, by states visited.**
+
+| Algorithm | 10⁵ | 10⁶ | 10⁷ | 10⁸ | Lowest and highest seed at 10⁸ |
+|---|---|---|---|---|---|
+| Vanilla | 1.3047 | 0.1725 | 0.0214 | 0.0037 | one run |
+| ES | 0.4286 | 0.0924 | 0.0270 | 0.0087 | 0.0072 to 0.0117 |
+| CS | 0.5702 | 0.1355 | 0.0373 | 0.0110 | 0.0089 to 0.0155 |
+| OS | 1.0359 | 0.3172 | 0.0806 | 0.0200 | 0.0162 to 0.0252 |
+| PCS | 1.6840 | 0.4454 | 0.0869 | 0.0226 | 0.0179 to 0.0264 |
+
+**Leduc, by public states visited.** ES is in this table now.
+
+| Algorithm | 10⁴ | 10⁵ | 10⁶ | 10⁷ |
+|---|---|---|---|---|
+| Vanilla | 0.4319 | 0.0451 | 0.0073 | 0.0012 |
+| PCS | 0.8359 | 0.1625 | 0.0415 | 0.0120 |
+| ES | 1.7584 | 0.4286 | 0.0924 | 0.0270 |
+| CS | 1.8482 | 0.5702 | 0.1355 | 0.0373 |
+| OS | 2.3165 | 1.0359 | 0.3172 | 0.0806 |
+
+- **CS is better here, by more than the spread between seeds at 10⁵.** pkcore
+  draws one public card per walk, whatever the betting before it. Likely: the
+  crate drew one per betting line. With one card, a walk compares two bets on the
+  same board, so there is less noise.
+- So, counted in public states, PCS is about three times closer than CS, not four
+  to five (§ 3.5, item 4). The order of the rows does not change.
+- **The PCS rows differ a little at the largest budgets**, inside the spread
+  between seeds. Likely: a rounding difference changes one draw, and every draw
+  after it.
+
 ## 4. Toward real poker
 
 The question behind this note: which of these matter beyond toy games?
@@ -384,14 +423,17 @@ What follows for this family:
 
 Read at pkcore `657ca1c2` and pktoy-leduc `ac27007`.
 
-- pkcore `analysis::tabular` has vanilla CFR (`cfr.rs`) and ES
-  (`external_sampling.rs`). It has no CS, OS or PCS. EPIC-128 left them out by
-  name. EPIC-141 adds them.
+- **Since pkcore 0.29.0 (EPIC-141), `analysis::tabular` has all five:**
+  `chance_sampling.rs`, `public_chance_sampling.rs` and `outcome_sampling.rs` are
+  new. At `657ca1c2` it had vanilla CFR (`cfr.rs`) and ES
+  (`external_sampling.rs`) only. The next two items are what it lacked then.
 - `ExtensiveGame::chance_outcomes` (`src/games/extensive.rs:157`) returns
   states and odds. It does not say whether a deal is public. PCS needs that,
   and needs to know which branches show the same public outcome (§ 3.6).
+  `public_outcomes` says both, since 0.29.0.
 - `TabularSolver::states_visited` (`src/analysis/tabular/mod.rs:114`) is the
-  only cost counter. § 3.5 item 4 needs a second one, for public states.
+  only cost counter at `657ca1c2`. `public_states_visited` is the second one,
+  since 0.29.0.
 - `ExternalSampling` adds to the average strategy at the other player's nodes
   (`src/analysis/tabular/external_sampling.rs:131-136`). CS and PCS walk every
   action of the updating player, so they add at the updating player's own
